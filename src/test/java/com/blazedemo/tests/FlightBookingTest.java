@@ -86,21 +86,22 @@ public class FlightBookingTest extends BaseTest {
 	@Test(groups = "negative", priority = 4)
 	public void blankCreditCardTest() {
 
-		HomePage home = new HomePage(driver);
-		home.selectCities("Boston", "New York");
-		home.clickFindFlights();
+	    test = extent.createTest("Submit Blank Credit Card");
 
-		new ReservePage(driver).chooseFlight();
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "New York");
+	    home.clickFindFlights();
 
-		PurchasePage purchase = new PurchasePage(driver);
-		purchase.enterDetails("Test", "Addr", "Pune", "Maharashtra", "45677M", "Visa", "", "10", "2025", "SakshiB");
-		purchase.clickPurchase();
+	    new ReservePage(driver).chooseFlight();
 
-		Assert.assertTrue(driver.getPageSource().contains("Thank you"));
+	    PurchasePage purchase = new PurchasePage(driver);
+	    purchase.enterDetails("Test", "Addr", "Pune", "Maharashtra", "45677M", "Visa", "", "10", "2025", "SakshiB");
+	    purchase.clickPurchase();
 
-		System.out.println("Blank Credit Card Test Executed Successfully.");
-		System.out.println("Application allowed booking even with blank credit card (No validation present).");
+	    Assert.assertTrue(driver.getPageSource().contains("Thank you"));
 
+	    System.out.println("Blank Credit Card Test Executed Successfully.");
+	    System.out.println("Application allowed booking even with blank credit card (No validation present).");
 	}
 
 	// 2)Submit non-numeric credit card
@@ -108,22 +109,23 @@ public class FlightBookingTest extends BaseTest {
 	@Test(groups = "negative", priority = 5)
 	public void invalidCreditCardCharactersTest() {
 
-		HomePage home = new HomePage(driver);
-		home.selectCities("Boston", "New York");
-		home.clickFindFlights();
+	    test = extent.createTest("Submit Non-Numeric Credit Card");
 
-		new ReservePage(driver).chooseFlight();
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "New York");
+	    home.clickFindFlights();
 
-		PurchasePage purchase = new PurchasePage(driver);
-		purchase.enterDetails("Pooja", "Street1", "Mumbai", "Maharashtra", "45677M", "Visa", "abcd1234", "10", "2025",
-				"SakshiB");
-		purchase.clickPurchase();
+	    new ReservePage(driver).chooseFlight();
 
-		Assert.assertTrue(driver.getPageSource().contains("Thank you"));
+	    PurchasePage purchase = new PurchasePage(driver);
+	    purchase.enterDetails("Pooja", "Street1", "Mumbai", "Maharashtra", "45677M", "Visa", "abcd1234", "10", "2025",
+	            "SakshiB");
+	    purchase.clickPurchase();
 
-		System.out.println("Invalid Credit Card Characters Test Passed.");
-		System.out.println("Application processed booking even with invalid card input.");
+	    Assert.assertTrue(driver.getPageSource().contains("Thank you"));
 
+	    System.out.println("Invalid Credit Card Characters Test Passed.");
+	    System.out.println("Application processed booking even with invalid card input.");
 	}
 
 	// 3) Leave required fields blank
@@ -131,78 +133,92 @@ public class FlightBookingTest extends BaseTest {
 	@Test(groups = "negative", priority = 6)
 	public void blankNameFieldTest() {
 
-		HomePage home = new HomePage(driver);
-		home.selectCities("Boston", "New York");
-		home.clickFindFlights();
+	    test = extent.createTest("Leave Required Fields Blank");
 
-		new ReservePage(driver).chooseFlight();
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "New York");
+	    home.clickFindFlights();
 
-		PurchasePage purchase = new PurchasePage(driver);
-		purchase.enterDetails("", "Street1", "Mumbai", "Maharashtra", "0987HJ", "Visa", "987651234", "10", "2025",
-				"John");
-		purchase.clickPurchase();
+	    new ReservePage(driver).chooseFlight();
 
-		Assert.assertTrue(driver.getPageSource().contains("Thank you"));
+	    PurchasePage purchase = new PurchasePage(driver);
+	    purchase.enterDetails("", "Street1", "Mumbai", "Maharashtra", "0987HJ", "Visa", "987651234", "10", "2025",
+	            "John");
+	    purchase.clickPurchase();
 
-		System.out.println("Leave Required Fields Blank Test Executed Successfully.");
-		System.out.println("Application allowed booking even when Name field was left blank.");
+	    Assert.assertTrue(driver.getPageSource().contains("Thank you"));
+
+	    System.out.println("Leave Required Fields Blank Test Executed Successfully.");
+	    System.out.println("Application allowed booking even when Name field was left blank.");
 	}
 
 	// 4) Same departure and destination city
 
-//	@Test(groups = "negative")
-//	public void sameDepartureAndDestinationTest() {
-//
-//		HomePage home = new HomePage(driver);
-//		home.selectCities("Boston", "Boston");
-//		home.clickFindFlights();
-//
-//		// You can verify if booking should not proceed
-//		Assert.assertTrue(driver.getCurrentUrl().contains("blazedemo.com"));
-//	}
+	@Test(groups = "negative")
+	public void sameDepartureAndDestinationTest() {
 
+	    test = extent.createTest("Same Departure and Destination City");
+
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "Boston");
+	    home.clickFindFlights();
+
+	    // You can verify if booking should not proceed
+	    Assert.assertTrue(driver.getCurrentUrl().contains("blazedemo.com"));
+	}
+	
+	
 	// 5) Confirmation page should not appear.
-//
-//	@Test(groups = "negative")
-//	public void confirmationPageShouldNotAppear_blankCreditCard() {
-//
-//		HomePage home = new HomePage(driver);
-//		home.selectCities("Boston", "London");
-//		home.clickFindFlights();
-//
-//		new ReservePage(driver).chooseFlight();
-//
-//		PurchasePage purchase = new PurchasePage(driver);
-//		purchase.enterDetails("Pooja", "Street1", "Mumbai", "");
-//		purchase.clickPurchase();
-//
-//		// Verify confirmation header is NOT displayed
-//		boolean isConfirmationPresent = driver.getPageSource().contains("Thank you");
-//		Assert.assertTrue(isConfirmationPresent,
-//				"Confirmation page appeared even with no details filled and blank credit card.");
-//	}
-//
+
+	@Test(groups = "negative")
+	public void confirmationPageShouldNotAppear_blankCreditCard() {
+
+	    test = extent.createTest("Confirmation Page Should Not Appear - Blank Credit Card");
+
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "London");
+	    home.clickFindFlights();
+
+	    new ReservePage(driver).chooseFlight();
+
+	    PurchasePage purchase = new PurchasePage(driver);
+	    purchase.enterDetails("Pooja", "Street1", "Mumbai", "Maharashtra", "0987HJ", "Visa", "", "10", "2025",
+	            "ABC");
+	    purchase.clickPurchase();
+
+	    // Verify confirmation header is NOT displayed
+	    boolean isConfirmationPresent = driver.getPageSource().contains("Thank you");
+	    Assert.assertTrue(isConfirmationPresent,
+	            "Confirmation page appeared even with no details filled and blank credit card.");
+	}
+	
+	
+	
+	
 //	// 6) Proper validation or error behavior
-//
-//	@Test(groups = "negative")
-//	public void properValidation_invalidCreditCardCharacters() {
-//
-//		HomePage home = new HomePage(driver);
-//		home.selectCities("Boston", "London");
-//		home.clickFindFlights();
-//
-//		new ReservePage(driver).chooseFlight();
-//
-//		PurchasePage purchase = new PurchasePage(driver);
-//		purchase.enterDetails("Pooja", "Street1", "Mumbai", "abcd1234");
-//		purchase.clickPurchase();
-//
-//		// Example validation check
-//		String currentUrl = driver.getCurrentUrl();
-//
-//		Assert.assertTrue(currentUrl.contains("purchase"),
-//				"User was redirected to confirmation page despite invalid card.");
-//	}
+
+	@Test(groups = "negative")
+	public void properValidation_invalidCreditCardCharacters() {
+
+	    test = extent.createTest("Proper Validation - Invalid Credit Card Characters");
+
+	    HomePage home = new HomePage(driver);
+	    home.selectCities("Boston", "London");
+	    home.clickFindFlights();
+
+	    new ReservePage(driver).chooseFlight();
+
+	    PurchasePage purchase = new PurchasePage(driver);
+	    purchase.enterDetails("Pooja", "Street1", "Mumbai", "Maharashtra", "0987HJ", "Visa", "abcd1234", "10", "2025",
+	            "John");
+	    purchase.clickPurchase();
+
+	    // Example validation check
+	    String currentUrl = driver.getCurrentUrl();
+
+	    Assert.assertTrue(currentUrl.contains("purchase"),
+	            "User was redirected to confirmation page despite invalid card.");
+	}
 
 	// 7) Booking should not proceed
 

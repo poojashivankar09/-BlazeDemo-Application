@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -39,7 +39,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-BlazeDemo_Suite" class="navigator-link">
-              <span class="suite-name border-passed">BlazeDemo Suite</span>
+              <span class="suite-name border-failed">BlazeDemo Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -92,7 +92,21 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">7 methods,   7 passed</span>
+                    <span class="method-stats">10 methods, 1 failed,   9 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-BlazeDemo_Suite" class="hide-methods failed suite-BlazeDemo_Suite"> (hide)</a> <!-- hide-methods failed suite-BlazeDemo_Suite -->
+                      <a href="#" panel-name="suite-BlazeDemo_Suite" class="show-methods failed suite-BlazeDemo_Suite"> (show)</a> <!-- show-methods failed suite-BlazeDemo_Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-BlazeDemo_Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-BlazeDemo_Suite" title="com.blazedemo.tests.FlightBookingTest" class="method navigator-link" hash-for-method="properValidation_invalidCreditCardCharacters">properValidation_invalidCreditCardCharacters</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-BlazeDemo_Suite -->
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -118,6 +132,11 @@
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-BlazeDemo_Suite" title="com.blazedemo.tests.FlightBookingTest" class="method navigator-link" hash-for-method="confirmationPageShouldNotAppear_blankCreditCard">confirmationPageShouldNotAppear_blankCreditCard</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
                         <a href="#" panel-name="suite-BlazeDemo_Suite" title="com.blazedemo.tests.FlightBookingTest" class="method navigator-link" hash-for-method="invalidCreditCardCharactersTest">invalidCreditCardCharactersTest</a> <!-- method navigator-link -->
                       </span>
                       <br/>
@@ -129,6 +148,11 @@
                       <span>
                         <img src="passed.png" width="3%"/>
                         <a href="#" panel-name="suite-BlazeDemo_Suite" title="com.blazedemo.tests.FlightBookingTest" class="method navigator-link" hash-for-method="multipleBookingTest(Sakshi, 456Main Road, Mumbai, Maharashtra, 12345, Visa, 9876543210, 12, 2025, SakshiB)">multipleBookingTest(Sakshi, 456Main Road, Mumbai, Maharashtra, 12345, Visa, 9876543210, 12, 2025, SakshiB)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-BlazeDemo_Suite" title="com.blazedemo.tests.FlightBookingTest" class="method navigator-link" hash-for-method="sameDepartureAndDestinationTest">sameDepartureAndDestinationTest</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
@@ -148,6 +172,26 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-BlazeDemo_Suite" class="panel BlazeDemo_Suite">
+          <div class="suite-BlazeDemo_Suite-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.blazedemo.tests.FlightBookingTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="properValidation_invalidCreditCardCharacters">
+                  </a> <!-- properValidation_invalidCreditCardCharacters -->
+                  <span class="method-name">properValidation_invalidCreditCardCharacters</span>
+                  <div class="stack-trace">java.lang.AssertionError: User was redirected to confirmation page despite invalid card. expected [true] but found [false]
+	at com.blazedemo.tests.FlightBookingTest.properValidation_invalidCreditCardCharacters(FlightBookingTest.java:219)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 28 stack frames
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-BlazeDemo_Suite-class-failed -->
           <div class="suite-BlazeDemo_Suite-class-passed">
             <div class="main-panel-header rounded-window-top">
               <img src="passed.png"/>
@@ -177,6 +221,13 @@
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
+                  <a name="confirmationPageShouldNotAppear_blankCreditCard">
+                  </a> <!-- confirmationPageShouldNotAppear_blankCreditCard -->
+                  <span class="method-name">confirmationPageShouldNotAppear_blankCreditCard</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
                   <a name="invalidCreditCardCharactersTest">
                   </a> <!-- invalidCreditCardCharactersTest -->
                   <span class="method-name">invalidCreditCardCharactersTest</span>
@@ -196,6 +247,13 @@
                   </a> <!-- multipleBookingTest(Sakshi, 456Main Road, Mumbai, Maharashtra, 12345, Visa, 9876543210, 12, 2025, SakshiB) -->
                   <span class="method-name">multipleBookingTest</span>
                   <span class="parameters">(Sakshi,456Main Road,Mumbai,Maharashtra,12345,Visa,9876543210,12,2025,SakshiB)</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="sameDepartureAndDestinationTest">
+                  </a> <!-- sameDepartureAndDestinationTest -->
+                  <span class="method-name">sameDepartureAndDestinationTest</span>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
@@ -269,7 +327,19 @@
                 <br/>
               </div> <!-- method-in-group -->
               <div class="method-in-group">
+                <span class="method-in-group-name">confirmationPageShouldNotAppear_blankCreditCard</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
                 <span class="method-in-group-name">invalidCreditCardCharactersTest</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">properValidation_invalidCreditCardCharacters</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">sameDepartureAndDestinationTest</span>
                 <br/>
               </div> <!-- method-in-group -->
             </div> <!-- test-group -->
@@ -297,40 +367,52 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(7);
+data.addRows(10);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'multipleBookingTest')
+data.setCell(0, 1, 'blankNameFieldTest')
 data.setCell(0, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(0, 3, 6596);
+data.setCell(0, 3, 6868);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'multipleBookingTest')
+data.setCell(1, 1, 'invalidCreditCardCharactersTest')
 data.setCell(1, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(1, 3, 5671);
+data.setCell(1, 3, 6371);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'bookFlightTest')
+data.setCell(2, 1, 'multipleBookingTest')
 data.setCell(2, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(2, 3, 5544);
+data.setCell(2, 3, 5081);
 data.setCell(3, 0, 3)
-data.setCell(3, 1, 'blankCreditCardTest')
+data.setCell(3, 1, 'bookFlightTest')
 data.setCell(3, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(3, 3, 5131);
+data.setCell(3, 3, 5044);
 data.setCell(4, 0, 4)
-data.setCell(4, 1, 'blankNameFieldTest')
+data.setCell(4, 1, 'confirmationPageShouldNotAppear_blankCreditCard')
 data.setCell(4, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(4, 3, 4823);
+data.setCell(4, 3, 4980);
 data.setCell(5, 0, 5)
-data.setCell(5, 1, 'invalidCreditCardCharactersTest')
+data.setCell(5, 1, 'multipleBookingTest')
 data.setCell(5, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(5, 3, 4634);
+data.setCell(5, 3, 4861);
 data.setCell(6, 0, 6)
-data.setCell(6, 1, 'verifyHomePageHeader')
+data.setCell(6, 1, 'blankCreditCardTest')
 data.setCell(6, 2, 'com.blazedemo.tests.FlightBookingTest')
-data.setCell(6, 3, 144);
+data.setCell(6, 3, 4701);
+data.setCell(7, 0, 7)
+data.setCell(7, 1, 'properValidation_invalidCreditCardCharacters')
+data.setCell(7, 2, 'com.blazedemo.tests.FlightBookingTest')
+data.setCell(7, 3, 4379);
+data.setCell(8, 0, 8)
+data.setCell(8, 1, 'sameDepartureAndDestinationTest')
+data.setCell(8, 2, 'com.blazedemo.tests.FlightBookingTest')
+data.setCell(8, 3, 965);
+data.setCell(9, 0, 9)
+data.setCell(9, 1, 'verifyHomePageHeader')
+data.setCell(9, 2, 'com.blazedemo.tests.FlightBookingTest')
+data.setCell(9, 3, 58);
 window.suiteTableData['BlazeDemo_Suite']= { tableData: data, tableDiv: 'times-div-BlazeDemo_Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 32 seconds</span>
+              <span class="suite-total-time">Total running time: 43 seconds</span>
               <div id="times-div-BlazeDemo_Suite">
               </div> <!-- times-div-BlazeDemo_Suite -->
             </div> <!-- times-div -->
@@ -363,91 +445,129 @@ return data;
               </div> <!-- configuration-suite before -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">396 ms</span>
+                <span class="method-start">453 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">confirmationPageShouldNotAppear_blankCreditCard</span>
+                <span class="method-start">4823 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=confirmationPageShouldNotAppear_blankCreditCard status=SUCCESS method=FlightBooking...)</span>
+                <span class="method-start">9812 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setup</span>
+                <span class="method-start">10191 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">properValidation_invalidCreditCardCharacters</span>
+                <span class="method-start">12554 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=properValidation_invalidCreditCardCharacters status=FAILURE method=FlightBookingTes...)</span>
+                <span class="method-start">16949 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setup</span>
+                <span class="method-start">17695 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">sameDepartureAndDestinationTest</span>
+                <span class="method-start">20077 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=sameDepartureAndDestinationTest status=SUCCESS method=FlightBookingTest.sameDepartu...)</span>
+                <span class="method-start">21052 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setup</span>
+                <span class="method-start">21483 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">verifyHomePageHeader</span>
-                <span class="method-start">4707 ms</span>
+                <span class="method-start">23715 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=verifyHomePageHeader status=SUCCESS method=FlightBookingTest.verifyHomePageHeader()...)</span>
-                <span class="method-start">4861 ms</span>
+                <span class="method-start">23781 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">5356 ms</span>
+                <span class="method-start">24086 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">bookFlightTest</span>
-                <span class="method-start">7941 ms</span>
+                <span class="method-start">26195 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=bookFlightTest status=SUCCESS method=FlightBookingTest.bookFlightTest()[pri:2, inst...)</span>
-                <span class="method-start">13493 ms</span>
+                <span class="method-start">31239 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">13804 ms</span>
+                <span class="method-start">31588 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">multipleBookingTest(Pooja, 123Main Road, Pune, Maharashtra, 23456, Visa, 1234567890, 12, 2025, PoojaS)</span>
-                <span class="method-start">15601 ms</span>
+                <span class="method-start">33787 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=multipleBookingTest status=SUCCESS method=FlightBookingTest.multipleBookingTest(jav...)</span>
-                <span class="method-start">21280 ms</span>
+                <span class="method-start">38882 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">21836 ms</span>
+                <span class="method-start">39173 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">multipleBookingTest(Sakshi, 456Main Road, Mumbai, Maharashtra, 12345, Visa, 9876543210, 12, 2025, SakshiB)</span>
-                <span class="method-start">23888 ms</span>
+                <span class="method-start">41519 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=multipleBookingTest status=SUCCESS method=FlightBookingTest.multipleBookingTest(jav...)</span>
-                <span class="method-start">30484 ms</span>
+                <span class="method-start">46382 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">31033 ms</span>
+                <span class="method-start">46732 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">blankCreditCardTest</span>
-                <span class="method-start">33903 ms</span>
+                <span class="method-start">49315 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=blankCreditCardTest status=SUCCESS method=FlightBookingTest.blankCreditCardTest()[p...)</span>
-                <span class="method-start">39041 ms</span>
+                <span class="method-start">54025 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">39326 ms</span>
+                <span class="method-start">54358 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">invalidCreditCardCharactersTest</span>
-                <span class="method-start">41747 ms</span>
+                <span class="method-start">57250 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=invalidCreditCardCharactersTest status=SUCCESS method=FlightBookingTest.invalidCred...)</span>
-                <span class="method-start">46402 ms</span>
+                <span class="method-start">63627 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setup</span>
-                <span class="method-start">46767 ms</span>
+                <span class="method-start">63963 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">blankNameFieldTest</span>
-                <span class="method-start">49684 ms</span>
+                <span class="method-start">66049 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown([TestResult name=blankNameFieldTest status=SUCCESS method=FlightBookingTest.blankNameFieldTest()[pri...)</span>
-                <span class="method-start">54523 ms</span>
+                <span class="method-start">72921 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-suite after">
                 <span class="method-name">tearDownReport</span>
-                <span class="method-start">54984 ms</span>
+                <span class="method-start">73251 ms</span>
               </div> <!-- configuration-suite after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

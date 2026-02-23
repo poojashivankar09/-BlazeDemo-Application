@@ -38,11 +38,17 @@ public class PurchasePage {
 		driver.findElement(State).sendKeys(state);
 		driver.findElement(ZipCode).sendKeys(zipcode);
 		driver.findElement(CardType).sendKeys(cardtype);
+
+		// ⭐ Clear month before entering new value
+		driver.findElement(Month).clear();
 		driver.findElement(Month).sendKeys(month);
+
+		// ⭐ Clear year before entering new value
+		driver.findElement(Year).clear();
 		driver.findElement(Year).sendKeys(year);
+
 		driver.findElement(creditCard).sendKeys(card);
 		driver.findElement(NameOnCard).sendKeys(nameoncard);
-
 	}
 
 	public void clickPurchase() {

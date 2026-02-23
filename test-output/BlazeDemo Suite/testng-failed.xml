@@ -1,49 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [BlazeDemo Suite]">
-  <test thread-count="5" name="Smoke Tests(failed)">
-    <groups>
-      <run>
-        <include name="smoke"/>
-      </run>
-    </groups>
+  <test thread-count="5" name="All Tests(failed)">
     <classes>
       <class name="com.blazedemo.tests.FlightBookingTest">
         <methods>
-          <include name="verifyHomePageHeader"/>
+          <include name="setupReport"/>
+          <include name="properValidation_invalidCreditCardCharacters"/>
+          <include name="tearDown"/>
+          <include name="setup"/>
+          <include name="tearDownReport"/>
         </methods>
       </class> <!-- com.blazedemo.tests.FlightBookingTest -->
     </classes>
-  </test> <!-- Smoke Tests(failed) -->
-  <test thread-count="5" name="Functional Tests(failed)">
-    <groups>
-      <run>
-        <include name="functional"/>
-      </run>
-    </groups>
-    <classes>
-      <class name="com.blazedemo.tests.FlightBookingTest">
-        <methods>
-          <include name="multipleBookingTest" invocation-numbers="0 1"/>
-          <include name="bookFlightTest"/>
-        </methods>
-      </class> <!-- com.blazedemo.tests.FlightBookingTest -->
-    </classes>
-  </test> <!-- Functional Tests(failed) -->
-  <test thread-count="5" name="Negative Tests(failed)">
-    <groups>
-      <run>
-        <include name="negative"/>
-      </run>
-    </groups>
-    <classes>
-      <class name="com.blazedemo.tests.FlightBookingTest">
-        <methods>
-          <include name="invalidCreditCardCharactersTest"/>
-          <include name="blankCreditCardTest"/>
-          <include name="blankNameFieldTest"/>
-        </methods>
-      </class> <!-- com.blazedemo.tests.FlightBookingTest -->
-    </classes>
-  </test> <!-- Negative Tests(failed) -->
+  </test> <!-- All Tests(failed) -->
 </suite> <!-- Failed suite [BlazeDemo Suite] -->
